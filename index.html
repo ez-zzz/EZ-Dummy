@@ -3,42 +3,134 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Robotic Arm — Demo</title>
+    <title>RoboticArm Hub</title>
+    <style>
+        :root{
+            --bg:#0f1724; --card:#0b1320; --muted:#9aa4b2; --accent:#4fd1c5; --glass: rgba(255,255,255,0.03);
+            --max-width:1100px;
+            color-scheme: dark;
+            font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+        }
+        *{box-sizing:border-box}
+        body{margin:0;background:linear-gradient(180deg,#071026 0%, #061021 100%);color:#e6eef6;}
+        .app{max-width:var(--max-width);margin:24px auto;padding:20px}
+        header.app-header{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+        .logo{font-weight:700;font-size:1.2rem;letter-spacing:0.3px;color:var(--accent)}
+        .search{flex:1;display:flex;align-items:center;gap:8px}
+        .search input{flex:1;padding:10px 12px;border-radius:999px;border:1px solid rgba(255,255,255,0.04);background:var(--glass);color:inherit}
+        .actions{display:flex;gap:8px}
+        .btn{background:linear-gradient(90deg,#0f1724,#0b1730);border:1px solid rgba(255,255,255,0.04);padding:8px 12px;border-radius:8px;color:var(--muted);cursor:pointer}
+
+        .layout{display:grid;grid-template-columns:220px 1fr;gap:18px}
+        nav.sidebar{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:12px;border-radius:12px;height:calc(100vh - 160px);position:sticky;top:20px}
+        nav.sidebar a{display:block;color:var(--muted);padding:8px;border-radius:8px;text-decoration:none}
+        nav.sidebar a.active{color:var(--accent);background:rgba(79,209,197,0.06)}
+
+        main.content{padding:12px}
+        .hero{display:flex;gap:16px;align-items:center;margin-bottom:18px}
+        .hero .featured{flex:1;background:linear-gradient(180deg,#071427,#071020);padding:16px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+        .featured h2{margin:0 0 8px 0}
+        .featured p{margin:0;color:var(--muted)}
+
+        .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+        .card{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.03)}
+        .thumb{height:120px;background:linear-gradient(90deg,#08213a,#0b2741);border-radius:8px;margin-bottom:10px;display:flex;align-items:center;justify-content:center;color:var(--muted)}
+        .title{font-weight:600;margin:0 0 6px 0}
+        .meta{font-size:0.85rem;color:var(--muted)}
+
+        footer{margin-top:18px;color:var(--muted);font-size:0.9rem}
+
+        @media (max-width:900px){.layout{grid-template-columns:1fr}.sidebar{display:none;height:auto;position:static}}
+    </style>
 </head>
 <body>
-    <header>
-        <h1>Robotic Arm</h1>
-        <p>Interactive demo and description of a precision robotic arm designed for light manufacturing and research.</p>
-    </header>
+    <div class="app" role="application" aria-label="RoboticArm Hub">
+        <header class="app-header">
+            <div class="logo">RoboticArm<span style="color:var(--muted);font-weight:500">.hub</span></div>
+            <div class="search" role="search">
+                <input id="search" placeholder="Search robots, tutorials, demos..." aria-label="Search" />
+                <button class="btn" id="clear">Clear</button>
+            </div>
+            <div class="actions">
+                <button class="btn" id="upload">Upload</button>
+                <button class="btn" id="profile">Sign in</button>
+            </div>
+        </header>
 
-    <main>
-        <section>
-            <h2>Overview</h2>
-            <p>This robotic arm combines 6 degrees of freedom with modular end-effectors. It is suitable for pick-and-place tasks, assembly, and education.</p>
-        </section>
+        <div class="layout">
+            <nav class="sidebar" aria-label="Main navigation">
+                <a href="#" class="active">Home</a>
+                <a href="#">Explore</a>
+                <a href="#">Playlists</a>
+                <a href="#">Docs</a>
+                <a href="#">Control API</a>
+            </nav>
 
-        <section>
-            <h2>Key Features</h2>
-            <ul>
-                <li>6-axis articulated arm for flexible reach and orientation</li>
-                <li>Lightweight yet rigid structure for repeatable accuracy</li>
-                <li>Swappable end-effectors: gripper, suction, screwdriver</li>
-                <li>Open control API for integration with ROS and custom controllers</li>
-            </ul>
-        </section>
+            <main class="content">
+                <section class="hero">
+                    <div class="featured">
+                        <h2>Featured: Precision Pick & Place</h2>
+                        <p>See how the 6-DOF robotic arm performs high-speed pick-and-place with sub-mm repeatability. Try filtering below to find other demos.</p>
+                    </div>
+                    <div style="width:220px;text-align:center">
+                        <div style="background:linear-gradient(180deg,#052036,#063048);padding:12px;border-radius:10px">Live</div>
+                    </div>
+                </section>
 
-        <section>
-            <h2>Quick Demo</h2>
-            <p>Example: move the end-effector to a grid of points to perform pick-and-place operations. (Interactive controls can be added later.)</p>
-            <figure>
-                <img src="robotic-arm.jpg" alt="Illustration of a 6-axis robotic arm" style="max-width:100%;height:auto;"/>
-                <figcaption>Figure: 6-axis articulated robotic arm (placeholder image).</figcaption>
-            </figure>
-        </section>
-    </main>
+                <section>
+                    <h3 style="margin-top:0">Demos & Tutorials</h3>
+                    <div id="grid" class="grid" aria-live="polite">
+                        <!-- cards inserted by JS -->
+                    </div>
+                </section>
+            </main>
+        </div>
 
-    <footer>
-        <p>Learn more or contribute documentation and code for control routines.</p>
-    </footer>
+        <footer>Built with ❤️ — RoboticArm Hub • Static demo • Open-source friendly</footer>
+    </div>
+
+    <script>
+        // Sample dataset for cards
+        const items = [
+            {id:1,title:'Pick & Place Basics',meta:'5:12 • Beginner'},
+            {id:2,title:'Trajectory Planning',meta:'8:03 • Intermediate'},
+            {id:3,title:'Force Control Tutorial',meta:'12:45 • Advanced'},
+            {id:4,title:'ROS Integration',meta:'7:20 • Intermediate'},
+            {id:5,title:'Suction Gripper Demo',meta:'3:40 • Beginner'},
+            {id:6,title:'Assembly with Vision',meta:'14:02 • Advanced'},
+            {id:7,title:'Kinematics 101',meta:'9:10 • Beginner'},
+            {id:8,title:'Precision Calibration',meta:'6:30 • Intermediate'}
+        ];
+
+        const grid = document.getElementById('grid');
+        const search = document.getElementById('search');
+        const clear = document.getElementById('clear');
+
+        function render(list){
+            grid.innerHTML = '';
+            if(list.length===0){grid.innerHTML='<div style="color:var(--muted)">No results</div>';return}
+            for(const it of list){
+                const card = document.createElement('article'); card.className='card';
+                card.innerHTML = `
+                    <div class="thumb">${it.title.split(' ')[0]}</div>
+                    <h4 class="title">${it.title}</h4>
+                    <div class="meta">${it.meta}</div>
+                `;
+                grid.appendChild(card);
+            }
+        }
+
+        function filter(q){
+            const ql = q.trim().toLowerCase();
+            if(!ql) return items;
+            return items.filter(i => i.title.toLowerCase().includes(ql) || i.meta.toLowerCase().includes(ql));
+        }
+
+        search.addEventListener('input', e=> render(filter(e.target.value)));
+        clear.addEventListener('click', ()=>{search.value='';render(items);search.focus();});
+
+        // initial render
+        render(items);
+    </script>
 </body>
 </html>
